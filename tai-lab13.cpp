@@ -1,7 +1,7 @@
 // COMSC 210 | Lab 12 | Andrew Tai
 // IDE: VS Code
 
-#include <array>
+#include <vector>
 #include <algorithm>
 #include <iostream>
 #include <fstream>
@@ -11,17 +11,17 @@ using namespace std;
 
 // Constants
 const int SIZE = 50;
-const string FILENAME = "/Users/andrewtai/Desktop/COMSC_210/projects/210-lab-12/roulette.txt";
+const string FILENAME = "/Users/andrewtai/Desktop/COMSC_210/projects/210-lab-13/roulette.txt";
 
 // Function prototypes
-void readFile(array<int, SIZE>& arr, string filename);
-void printArray(const array<int, SIZE>& arr);
+void readFile(vector<int>& arr, string filename);
+void printArray(const vector<int>& arr);
 
 // Main
 int main() {
 
     // Declare variables
-    array<int, SIZE> roulettes;
+    vector<int> roulettes;
 
     // Read file
     readFile(roulettes, FILENAME);
@@ -29,11 +29,11 @@ int main() {
     printArray(roulettes);
 
     // Confirm size
-    cout << "Array size: " << roulettes.size() << endl;
+    cout << "Vector size: " << roulettes.size() << endl;
 
     // Find target
     int target = 3;
-    array<int, SIZE>::iterator it;
+    vector<int>::iterator it;
     it = find(roulettes.begin(), roulettes.end(), target);
     if (it != roulettes.end()) {
         cout << "Target " << target << " found at index " << it - roulettes.begin() << "." << endl;
@@ -47,33 +47,32 @@ int main() {
 
     // Sort in place
     sort(roulettes.begin(), roulettes.end());
-    cout << "Sorted array:" << endl;
+    cout << "Sorted vector:" << endl;
     printArray(roulettes);
 
-    // Double check max using end of sorted array
+    // Double check max using end of sorted vector
     cout << "Max value (double check): " << roulettes.back() << endl;
 
-    // array of SIZE 1s
-    array<int, SIZE> ones;
-    ones.fill(1);
-    cout << "Array of 1s:" << endl;
+    // vector of SIZE 1s
+    vector<int> ones(SIZE, 1);
+    cout << "Vector of 1s:" << endl;
     printArray(ones);
 
-    // 2-d array
-    array< array<int, SIZE>, 2> twoD;
+    // 2-d vector
+    vector<vector<int>> twoD(2, vector<int>(SIZE));
     twoD[0] = roulettes;
     twoD[1] = ones;
-    cout << "Last row of 2-D array" << endl;
+    cout << "Last row of 2-D vector" << endl;
     cout << twoD[0][SIZE-1] << " " << twoD[1][SIZE-1] << endl;
 
     return 0;
 }
 
 // Programmer functions
-void readFile(array<int, SIZE>& arr, string filename) {
-    // Reads contents of file into array
+void readFile(vector<int>& arr, string filename) {
+    // Reads contents of file into vector
     // Args:
-    // - arr: array to store file contents (pass by reference)
+    // - arr: vector to store file contents (pass by reference)
     // - filename: name of file to read from
 
     // Open file
@@ -83,19 +82,21 @@ void readFile(array<int, SIZE>& arr, string filename) {
         return;
     }
 
-    // Read file contents into array
+    // Read file contents into vector
     for (int i = 0; i < SIZE; ++i) {
         if (fin.eof()) break;
-        fin >> arr[i];
+        int num;
+        fin >> num;
+        arr.push_back(num);
     }
     fin.close();
     return;
 }
 
-void printArray(const array<int, SIZE>& arr) {
-    // Prints contents of array
+void printArray(const vector<int>& arr) {
+    // Prints contents of vector
     // Args:
-    // - arr: array to print (pass by reference, const)
+    // - arr: vector to print (pass by reference, const)
 
     for (const int& i : arr) {
         cout << i << " ";
